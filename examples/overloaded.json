@@ -1,0 +1,7 @@
+{
+  "name": "Deliberately overloaded set (OPA must refuse)",
+  "threads": [
+    {"name": "a", "period_us": 1000, "wcet_us": 700},
+    {"name": "b", "period_us": 1000, "wcet_us": 700}
+  ]
+}

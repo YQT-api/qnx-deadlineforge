@@ -1,0 +1,11 @@
+{
+  "name": "Infusion pump controller (QNX 8.0, medical)",
+  "binary": "pump_ctrl",
+  "threads": [
+    {"name": "occlusion_alarm", "period_us": 5000,  "wcet_us": 400,  "deadline_us": 5000,  "blocking_us": 60},
+    {"name": "motor_control",   "period_us": 10000, "wcet_us": 1200, "deadline_us": 10000, "blocking_us": 60},
+    {"name": "dose_calc",       "period_us": 100000, "wcet_us": 9000, "deadline_us": 100000},
+    {"name": "ui_refresh",      "period_us": 50000, "wcet_us": 6000, "deadline_us": 50000},
+    {"name": "audit_log",       "period_us": 500000, "wcet_us": 40000, "deadline_us": 500000}
+  ]
+}

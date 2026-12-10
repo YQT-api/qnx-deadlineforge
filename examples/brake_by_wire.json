@@ -1,0 +1,15 @@
+{
+  "name": "Brake-by-wire ECU (QNX 8.0, aarch64le, QEMU-verifiable)",
+  "binary": "brake_ecu",
+  "threads": [
+    {"name": "brake_loop",    "period_us": 1000,  "wcet_us": 180, "deadline_us": 1000, "blocking_us": 40, "jitter_us": 20, "core": 0, "partition": "safety"},
+    {"name": "can_rx",        "period_us": 2000,  "wcet_us": 300, "deadline_us": 2000, "blocking_us": 30, "core": 0, "partition": "safety"},
+    {"name": "wheel_speed",   "period_us": 5000,  "wcet_us": 600, "deadline_us": 5000, "core": 0, "partition": "safety"},
+    {"name": "diagnostics",   "period_us": 50000, "wcet_us": 8000, "deadline_us": 50000, "core": 1, "partition": "comfort"},
+    {"name": "telemetry_log", "period_us": 100000, "wcet_us": 15000, "deadline_us": 100000, "core": 1, "partition": "comfort"}
+  ],
+  "partitions": {
+    "safety":  {"budget_pct": 60, "critical_pct": 20},
+    "comfort": {"budget_pct": 40, "critical_pct": 0}
+  }
+}
